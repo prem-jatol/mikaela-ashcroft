@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mikaela Ashcroft · Ghostwriter & book coach</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f4f7fc;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -10px rgba(0,20,30,0.1);
+      overflow: hidden;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ----- cool white theme with violet/teal accents ----- */
+    .accent-text {
+      color: #5b4bff;
+      font-weight: 600;
+    }
+
+    .badge {
+      background-color: #f0f2ff;
+      color: #3b2ecb;
+      padding: 0.25rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #e0d7ff;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px solid #f0f2ff;
+      margin: 2rem 0;
+    }
+
+    /* ---------- responsive header ---------- */
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0 1.5rem 0;
+      border-bottom: 2px solid #f0f2ff;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-icon {
+      background: #5b4bff;
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      transform: rotate(3deg);
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .logo-text span {
+      color: #5b4bff;
+      font-weight: 300;
+      font-size: 1rem;
+      margin-left: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 500;
+      transition: color 0.1s;
+      font-size: 1rem;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: #5b4bff;
+      border-bottom-color: #5b4bff;
+    }
+
+    .nav-links .contact-link {
+      background: #f0f2ff;
+      color: #3b2ecb;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #d9d0ff;
+    }
+
+    .nav-links .contact-link:hover {
+      background: #e0d7ff;
+      border-bottom-color: transparent;
+    }
+
+    /* ---------- existing profile row (unchanged but inside) ---------- */
+    .profile-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(145deg, #8b5cf6, #a78bfa);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-weight: 500;
+      color: white;
+      box-shadow: 0 10px 20px -5px #b1a1f0;
+      flex-shrink: 0;
+    }
+
+    .profile-info h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .headline {
+      font-size: 1.1rem;
+      color: #334155;
+      margin: 0.5rem 0 0.75rem;
+      max-width: 600px;
+    }
+
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .meta-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #e9eef3;
+    }
+
+    .stat-item i {
+      color: #5b4bff;
+    }
+
+    .mutual {
+      background-color: #f0f2ff;
+      border: 1px solid #d9d0ff;
+      color: #3b2ecb;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: default;
+      background: white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary {
+      background: #5b4bff;
+      color: white;
+      box-shadow: 0 8px 14px -8px #7b6ef0;
+    }
+
+    .btn-outline {
+      border-color: #cbd5e1;
+      color: #1e293b;
+      background: white;
+    }
+
+    .btn-outline i {
+      color: #5b4bff;
+    }
+
+    /* cards & sections */
+    .card {
+      background: #ffffff;
+      border: 1px solid #edf2f7;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 8px 18px -6px rgba(0, 30, 60, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .card-title i {
+      color: #5b4bff;
+      font-size: 2rem;
+    }
+
+    .funnel-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .funnel-item {
+      background: #f8faff;
+      padding: 1rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      border-left: 6px solid #8b5cf6;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+    }
+
+    .funnel-item i {
+      color: #5b4bff;
+      font-size: 1.4rem;
+    }
+
+    .highlight-quote {
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.4;
+      margin: 1.5rem 0 0.5rem;
+      padding: 1rem 0 0.5rem;
+      border-top: 2px dashed #e0e7ff;
+    }
+
+    .highlight-quote span {
+      background: #eef2ff;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #3b2ecb;
+    }
+
+    /* services grid (unchanged) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #eef2f6;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      transition: all 0.15s;
+      box-shadow: 0 8px 12px -12px rgba(0,0,0,0.1);
+    }
+
+    .service-card:hover {
+      border-color: #c1b6ff;
+      box-shadow: 0 16px 24px -12px #b1a1f0;
+    }
+
+    .service-icon {
+      background: #edeaff;
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #5b4bff;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .service-card p {
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    /* ----- new: testimonial section ----- */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .testimonial-card {
+      background: #f9f9ff;
+      border-radius: 2rem;
+      padding: 2rem 2rem 1.8rem;
+      border: 1px solid #ece5ff;
+      position: relative;
+    }
+
+    .testimonial-card i.fa-quote-left {
+      color: #c9bdff;
+      font-size: 2rem;
+      opacity: 0.5;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      color: #1e293b;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+      padding-right: 2rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 52px;
+      height: 52px;
+      background: #5b4bff;
+      border-radius: 40%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .author-info h4 {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .author-info p {
+      color: #475569;
+      font-size: 0.85rem;
+    }
+
+    .stars {
+      color: #fbbf24;
+      margin-top: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    /* ----- projects section ----- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid #edf2f9;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      transition: 0.1s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .project-card:hover {
+      border-color: #b1a1f0;
+      background: #fcfbff;
+    }
+
+    .project-icon {
+      font-size: 2.2rem;
+      color: #5b4bff;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card .project-meta {
+      color: #5b4bff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: #334155;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tag {
+      background: #f0f2ff;
+      border-radius: 30px;
+      padding: 0.2rem 1rem;
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #3b2ecb;
+    }
+
+    /* ----- cta section ----- */
+    .cta-section {
+      background: linear-gradient(115deg, #f0f3ff 0%, #ffffff 80%);
+      border-radius: 3rem;
+      padding: 3rem 2.5rem;
+      margin: 2.5rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #dcd6ff;
+    }
+
+    .cta-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-text p {
+      color: #334155;
+      max-width: 500px;
+    }
+
+    .cta-btn {
+      background: #5b4bff;
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: none;
+      box-shadow: 0 10px 18px -8px #7b6ef0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+    }
+
+    .edu-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      background: #f8faff;
+      border-radius: 3rem;
+      padding: 1rem 2rem;
+      margin: 2rem 0;
+    }
+
+    .edu-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 500;
+    }
+
+    .edu-item i {
+      font-size: 1.6rem;
+      color: #5b4bff;
+    }
+
+    .small-note {
+      color: #626e7e;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: white;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      color: #65748c;
+      font-size: 0.9rem;
+      border-top: 2px solid #f0f2ff;
+      padding-top: 2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 850px) {
+      .testimonial-grid, .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 0.8rem; }
+      .container { padding: 1.5rem 1rem; }
+      .profile-row { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .avatar { width: 100px; height: 100px; font-size: 3rem; }
+      .profile-info h1 { font-size: 1.9rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .funnel-list { flex-direction: column; gap: 1rem; }
+      .funnel-item { border-radius: 30px; }
+      .button-group .btn { width: 100%; justify-content: center; }
+      .edu-row { flex-direction: column; align-items: flex-start; }
+      .cta-section { flex-direction: column; text-align: center; gap: 1.8rem; padding: 2rem 1.5rem; }
+      .header-bar { flex-direction: column; align-items: start; gap: 1rem; }
+      .nav-links { width: 100%; justify-content: flex-start; }
+    }
+
+    @media (max-width: 400px) {
+      .meta-stats { flex-direction: column; gap: 0.6rem; }
+      .nav-links { gap: 0.8rem; flex-wrap: wrap; }
+    }
+
+    i { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ========== RESPONSIVE HEADER BAR ========== -->
+  <div class="header-bar">
+    <div class="logo-area">
+      <div class="logo-icon">KS</div>
+      <div class="logo-text">Kepler Script <span>by Mikaela</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Projects</a>
+      <a href="#" class="contact-link">Contact</a>
+    </div>
+  </div>
+
+  <!-- ========== EXISTING PROFILE SECTION ========== -->
+  <div class="profile-row">
+    <div class="avatar">MA</div>
+    <div class="profile-info">
+      <h1>Mikaela Ashcroft</h1>
+      <div class="headline">
+        <i class="fas fa-pen-fancy" style="color:#8b5cf6; margin-right: 6px;"></i>
+        Writing books for technical professionals · #1 Best-Selling Co-Author, Ghostwriter, Book Coach & Personal Branding
+      </div>
+      <div class="location">
+        <i class="fas fa-map-pin accent-text"></i> Winthrop, New York, United States
+        <span class="badge" style="margin-left: 12px;"><i class="far fa-envelope"></i> Contact info</span>
+      </div>
+      <div class="meta-stats">
+        <div class="stat-item"><i class="fas fa-users"></i> 5,664 followers</div>
+        <div class="stat-item"><i class="fas fa-link"></i> 500+ connections</div>
+        <div class="stat-item mutual"><i class="fas fa-user-friends"></i> Dustin, TatianaSFcom</div>
+        <div class="stat-item"><i class="fas fa-lightbulb"></i> posted in last 30d</div>
+      </div>
+      <div class="button-group">
+        <a href="#" class="btn btn-primary"><i class="fas fa-comment"></i> Message</a>
+        <a href="#" class="btn btn-outline"><i class="fas fa-globe"></i> Visit website</a>
+        <a href="#" class="btn btn-outline"><i class="fas fa-chart-line"></i> Sales insights</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- About / ghostwriting card (existing) -->
+  <div class="card">
+    <div class="card-title">
+      <i class="fas fa-ghost"></i> What is it you do, anyway?
+    </div>
+    <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+      <strong>Ghostwriting is capturing your voice</strong> and turning it into a product that can appeal to millions. That's where I come in. I've written <span class="accent-text" style="font-weight: 700;">40 books</span> for business professionals around the world, capturing their voices and putting them on paper.
+    </p>
+    <p>
+      But I don't stop there. Studies show that <strong>less than 2%</strong> of books published annually sell 500+ copies. <span class="accent-text">My books sell significantly more.</span> Why? Because I believe in creating a personal brand that expands past your book — initiating a content funnel that gives your voice legs.
+    </p>
+    <div class="highlight-quote">
+      “I'm your secret weapon.” <span><i class="fas fa-bolt"></i> Kepler Script</span>
+    </div>
+  </div>
+
+  <!-- Kepler Script's Content Funnel (existing) -->
+  <div class="card" style="background: linear-gradient(145deg, #ffffff, #fbfcff);">
+    <div class="card-title">
+      <i class="fas fa-funnel-dollar" style="color:#5b4bff;"></i> Kepler Script's Content Funnel
+    </div>
+    <p style="font-size: 1rem; max-width: 700px;">
+      I'm all about finding you the right solution to build your brand. I've got marketing connections up the wazoo. But I want <strong class="accent-text">more</strong> for you. That's why I created the content funnel — based on a simple strategy:
+    </p>
+    <div class="funnel-list">
+      <div class="funnel-item"><i class="fas fa-newspaper"></i> 1 weekly article</div>
+      <div class="funnel-item"><i class="fas fa-mail-bulk"></i> 3 weekly newsletters</div>
+      <div class="funnel-item"><i class="fab fa-linkedin"></i> 10 LinkedIn posts</div>
+    </div>
+    <p style="margin-top: 1.2rem; color: #2d3a4b;">
+      It focuses on capturing attention and creating an audience that will <em>last</em>. Built for people who want to build audiences for <strong>any services</strong>.
+    </p>
+  </div>
+
+  <!-- Services grid (existing) -->
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+      <h3>Master Planning in Writing</h3>
+      <p>Strategic blueprints for non‑fiction books, thought leadership, and authority content. I architect the outline so your voice leads the market.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-square-root-alt"></i></div>
+      <h3>The Voice of Math</h3>
+      <p>Transforming complex science & tech ideas into compelling stories. From email campaigns to ghostwriting — I help brands communicate clearly.</p>
+    </div>
+  </div>
+
+  <!-- ========== NEW: TESTIMONIAL SECTION ========== -->
+  <div class="card-title" style="margin-top: 1rem;"><i class="fas fa-star"></i> What clients say</div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <i class="fas fa-quote-left"></i>
+      <div class="testimonial-text">“Mikaela didn't just ghostwrite my book — she built a content ecosystem around it. My speaking requests tripled within months.”</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">JD</div>
+        <div class="author-info">
+          <h4>Dr. James Dennings</h4>
+          <p>AI researcher, author of “Algorithmic Future”</p>
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <i class="fas fa-quote-left"></i>
+      <div class="testimonial-text">“The Content Funnel is pure genius. We now have a loyal audience of 20k+ engineers. Mikaela captured my technical style perfectly.”</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">MC</div>
+        <div class="author-info">
+          <h4>Michelle Chen</h4>
+          <p>CTO at CodeCraft, ghostwritten “The Resilient Coder”</p>
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NEW: PROJECTS SECTION ========== -->
+  <div class="card-title" style="margin-top: 1rem;"><i class="fas fa-code-branch"></i> Featured projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon"><i class="fas fa-brain"></i></div>
+      <div class="project-meta">Ghostwritten 2024</div>
+      <h3>The Technical Edge</h3>
+      <p>Lead book for a silicon valley CTO — became #1 new release in three categories.</p>
+      <span class="project-tag">Clarkson University press</span>
+    </div>
+    <div class="project-card">
+      <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+      <div class="project-meta">Content funnel</div>
+      <h3>Kepler Newsletter</h3>
+      <p>Weekly tech insights that grew from 0 to 8k subscribers in 5 months.</p>
+      <span class="project-tag">3x newsletters</span>
+    </div>
+    <div class="project-card">
+      <div class="project-icon"><i class="fas fa-robot"></i></div>
+      <div class="project-meta">Voice of Math</div>
+      <h3>The Math of Data</h3>
+      <p>Transformed complex whitepapers into a narrative book for a fintech founder.</p>
+      <span class="project-tag">#1 best‑selling co‑author</span>
+    </div>
+  </div>
+
+  <!-- extra existing block (Voice of Math extended) -->
+  <div style="background-color: #f4f3ff; border-radius: 2rem; padding: 1.5rem 2rem; margin: 1.5rem 0;">
+    <i class="fas fa-microchip" style="color:#5b4bff; font-size: 2rem; float: left; margin-right: 1rem;"></i>
+    <p style="font-weight: 500;">✦ <strong>Transforming complex science and tech ideas</strong> into compelling stories is my passion. From crafting email and social media campaigns to expert editing and ghostwriting, I help brands communicate clearly and confidently. Let's turn your vision into impactful content!</p>
+  </div>
+
+  <!-- ========== NEW: CALL TO ACTION SECTION ========== -->
+  <div class="cta-section">
+    <div class="cta-text">
+      <h2>Ready to build your voice?</h2>
+      <p>Let's map out your content funnel and book strategy. No pitches, just a conversation about your goals.</p>
+    </div>
+    <a href="#" class="cta-btn"><i class="fas fa-calendar-check"></i> Claim your free session</a>
+  </div>
+
+  <!-- existing edu & meta row -->
+  <div class="edu-row">
+    <div class="edu-item"><i class="fas fa-university"></i> Clarkson University</div>
+    <div class="edu-item"><i class="fas fa-bolt"></i> Learn The Technical Edge</div>
+    <div class="edu-item"><i class="fas fa-trademark"></i> Kepler Script</div>
+    <div class="small-note"><i class="fas fa-clock"></i> Retry Sales Navigator · Cancel anytime</div>
+  </div>
+
+  <!-- mutual & key signals badge -->
+  <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; margin: 1rem 0 0.5rem;">
+    <span style="background: #eef2ff; padding: 0.2rem 1.2rem; border-radius: 30px; font-size: 0.9rem;"><i class="fas fa-handshake"></i> Dustin and TatianaSFcom are mutual connections</span>
+    <span style="background: #ffffff; border: 1px solid #e2e8f0; padding: 0.2rem 1.2rem; border-radius: 30px; font-size: 0.9rem;"><i class="fas fa-key"></i> Key signals: active</span>
+  </div>
+
+  <!-- footer -->
+  <div class="footer-note">
+    <i class="fas fa-crown" style="color:#8b5cf6;"></i> Kepler Script · Winthrop, NY<br>
+    <div style="margin-top: 1rem;">
+      <a href="#" style="text-decoration: none; color: #4f46e5; font-weight: 500;">mikaela@keplerscript.com</a> · 
+      <a href="#" style="text-decoration: none; color: #4f46e5;">linkedin.com/in/mikaela</a>
+    </div>
+    <div style="margin-top: 1.2rem; font-size: 0.8rem;">© portfolio – ghostwriter, book coach & personal branding for tech leaders</div>
+  </div>
+</div>
+</body>
+</html>
